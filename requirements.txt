@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+sqlmodel
+sqlalchemy
+asyncpg
+pydantic
+python-dotenv
+pytest
+pytest-cov
+httpx

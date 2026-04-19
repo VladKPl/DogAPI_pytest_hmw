@@ -1,0 +1,17 @@
+from fastapi import APIRouter, HTTPException
+from sqlalchemy import text
+
+from app.database import SessionDep
+
+
+router = APIRouter(prefix="/utils", tags=["utils"])
+
+
+@router.get("/check-db")
+async def check_db(db: SessionDep):
+    try:
+        result = await db.exec(text("SELECT 1"))
+        result.first()
+        return {"status": "OK"}
+    except Exception:
+        raise HTTPException(status_code=503, detail="Database unavailable")
